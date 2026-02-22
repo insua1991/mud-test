@@ -1,0 +1,65 @@
+cat > public/index.html <<'HTML'
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>单机三万NPC修仙世界（玩家版）</title>
+  <style>
+    body { font-family: ui-monospace, Menlo, Consolas, monospace; margin: 14px; }
+    .row { display:flex; gap:12px; align-items:flex-start; }
+    .panel { border:1px solid #333; border-radius:10px; padding:12px; }
+    #events { height: 520px; overflow:auto; white-space: pre-wrap; }
+    button, input { padding:8px 10px; margin:4px 0; }
+    .small { opacity:.85; font-size: 13px; }
+    table { width:100%; border-collapse: collapse; }
+    td,th { border-bottom:1px solid #444; padding:6px; text-align:left; }
+  </style>
+</head>
+<body>
+  <h2>三万NPC修仙大世界（你是玩家）</h2>
+  <div class="small">说明：你是世界里的一名玩家。左侧是你与附近NPC；右侧是世界大事。</div>
+
+  <div class="row">
+    <div class="panel" style="flex:1;">
+      <div id="status" class="small">连接中...</div>
+
+      <div class="panel" style="margin-top:10px;">
+        <b>移动（邻接地点）</b>
+        <div id="neighbors" class="small">-</div>
+      </div>
+
+      <div class="panel" style="margin-top:10px;">
+        <b>行动</b><br/>
+        <button onclick="meditate()">打坐</button>
+        <button onclick="useItem('回气丹')">用回气丹</button>
+      </div>
+
+      <div class="panel" style="margin-top:10px;">
+        <b>附近NPC（当前地点）</b>
+        <div id="zoneInfo" class="small">-</div>
+        <div id="roster"></div>
+      </div>
+
+      <div class="panel" style="margin-top:10px;">
+        <b>NPC 面板</b>
+        <div id="npcPanel" class="small">点击上方列表某个 NPC 查看。</div>
+        <div>
+          <button onclick="talk('问候')">问候</button>
+          <button onclick="talk('传闻')">打听传闻</button>
+          <button onclick="talk('威胁')">威胁</button>
+        </div>
+        <div id="talkBox" class="small"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="width: 420px;">
+      <b>世界大事</b>
+      <div id="events"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+HTML

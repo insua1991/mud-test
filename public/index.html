@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>三万NPC修仙大世界（你是玩家）</title>
+  <style>
+    body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:16px}
+    .tip{font-size:13px;color:#333;margin:0 0 12px 0}
+    .top{border:2px solid #333;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns: 1fr 520px;gap:14px;align-items:start}
+    .card{border:2px solid #333;border-radius:12px;padding:12px;margin-bottom:12px}
+    .card h3{margin:0 0 10px 0;font-size:18px}
+    .muted{color:#666;font-size:12px}
+    button{padding:10px 14px;border:2px solid #999;border-radius:6px;background:#f7f7f7;cursor:pointer;margin:6px 8px 0 0}
+    button:hover{background:#eee}
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid #ddd;padding:8px 6px;text-align:left;font-size:14px}
+    .pill{display:inline-block;border:1px solid #bbb;border-radius:999px;padding:6px 10px;margin:6px 8px 0 0;font-size:13px}
+    #events{white-space:pre-wrap;height:520px;overflow:auto;border:1px solid #ddd;border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+    .row{display:flex;flex-wrap:wrap;gap:8px}
+    input{padding:8px;border:1px solid #bbb;border-radius:6px}
+  </style>
+</head>
+<body>
+  <h1>三万NPC修仙大世界（你是玩家）</h1>
+
+  <div class="tip">
+    规则：神界最强 ＞ 仙界 ＞ 修真界。上界本体不可下界；跨界只能走“界门”且只能向上。界门有势力控制，会收税并可能盘查。
+    跨界前必须完成“飞升/登神仪式”获得通行敕令。
+  </div>
+
+  <div class="top" id="status">加载中...</div>
+
+  <div class="grid">
+    <!-- 左侧 -->
+    <div>
+      <div class="card">
+        <h3>移动（邻接地点）</h3>
+        <div id="neighbors">加载中...</div>
+      </div>
+
+      <div class="card">
+        <h3>地图面板（本州关键地点，一键自动寻路）</h3>
+        <div class="muted">（本版先占位：后续会加“城镇/拍卖行/官府/暗阁/界门”快捷路由与寻路）</div>
+        <div id="mapPanel">加载中...</div>
+      </div>
+
+      <div class="card">
+        <h3>界门面板（飞升/登神/势力控制）</h3>
+        <div id="gatePanel">（非界门地点）</div>
+      </div>
+
+      <div class="card">
+        <h3>野怪 / 秘境玩法</h3>
+        <div class="row">
+          <button onclick="meditate()">打坐</button>
+          <button onclick="hunt()">狩猎野怪</button>
+        </div>
+        <div class="muted">提示：野外更容易遇到野怪；秘境后续会加（渡劫丹、神泣碎盘、破界符等）。</div>
+        <div id="huntPanel">加载中...</div>
+      </div>
+
+      <div class="card">
+        <h3>装备</h3>
+        <div id="equip">加载中...</div>
+      </div>
+
+      <div class="card">
+        <h3>背包物品</h3>
+        <div id="inv">加载中...</div>
+      </div>
+
+      <div class="card">
+        <h3>当前地点 & 附近NPC</h3>
+        <div id="npcs">加载中...</div>
+      </div>
+
+      <div class="card">
+        <h3>尸体 / 白骨（可被NPC抢搜）</h3>
+        <div id="corpses">加载中...</div>
+      </div>
+
+      <div class="card">
+        <h3>拍卖行</h3>
+        <div id="auction">（非拍卖行地点）</div>
+      </div>
+
+      <div class="card">
+        <h3>官府（通缉 / 悬赏）</h3>
+        <div id="gov">（非官府地点）</div>
+      </div>
+
+      <div class="card">
+        <h3>暗阁（买凶 / 情报）</h3>
+        <div id="guild">（非暗阁地点）</div>
+      </div>
+    </div>
+
+    <!-- 右侧 -->
+    <div class="card">
+      <h3>世界大事</h3>
+      <div id="events"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
